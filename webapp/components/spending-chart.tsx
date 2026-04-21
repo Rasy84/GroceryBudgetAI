@@ -44,7 +44,7 @@ export default function SpendingChart({ data }: SpendingChartProps) {
               border: "1px solid #e5e7eb",
               borderRadius: "0.5rem",
             }}
-            formatter={(value: number) => [dollarFormatter(value), ""]}
+            formatter={(value) => [dollarFormatter(Number(value ?? 0)), ""]}
           />
           <Legend />
           <Line

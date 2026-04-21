@@ -32,6 +32,7 @@
 
 ```
 project/
+├── docker-compose.yml     # Run the Next.js app in Docker
 ├── data/                  # Dataset links + small sample CSV
 ├── notebooks/             # Jupyter notebooks (EDA, baseline)
 ├── src/
@@ -66,6 +67,16 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) — the app runs in **demo mode** with mock data (no Supabase needed).
+
+### Docker (web app)
+
+From the repo root (with [Docker](https://docs.docker.com/get-docker/) running):
+
+```bash
+docker compose up --build
+```
+
+Open [http://localhost:3000](http://localhost:3000). The image uses Next.js [standalone](https://nextjs.org/docs/app/api-reference/config/next-config-js/output) output (`webapp/Dockerfile`). For Supabase, set `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in your environment (or a `.env` file beside `docker-compose.yml`) so Compose can pass them as build args.
 
 ### 3. Set up Python environment (for ML pipeline)
 
